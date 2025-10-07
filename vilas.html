@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOC - Fundamentals of Computer</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(180deg, #0a1125, #121d39);
+    color: #e6eef8;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  header {
+    background: #0f172a;
+    color: #06b6d4;
+    padding: 20px;
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 50px auto;
+  }
+
+  .topic {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 10px auto;
+    width: 80%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .topic:hover {
+    background: rgba(255,255,255,0.1);
+    transform: scale(1.03);
+  }
+
+  .topic h2 {
+    margin: 0;
+    color: #06b6d4;
+    font-size: 1.2rem;
+  }
+
+  .content {
+    display: none;
+    margin-top: 10px;
+    color: #cbd5e1;
+    font-size: 0.95rem;
+  }
+
+  #topicsList {
+    display: none;
+  }
+
+  footer {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<header>💻 Fundamentals of Computer (FOC)</header>
+
+<div class="container">
+  <h2 id="clickMessage">👉 Click anywhere to see FOC Topics</h2>
+
+  <div id="topicsList">
+
+    <div class="topic">
+      <h2>1. Introduction to Computer</h2>
+      <div class="content">
+        A computer is an electronic device that processes data and converts it into useful information. 
+        It performs tasks based on input, processing, and output. 
+        Computers are used in education, business, communication, and many other fields.
+      </div>
+    </div>
+
+    <div class="topic">
+      <h2>2. Components of Computer System</h2>
+      <div class="content">
+        A computer system consists of three main parts:
+        <ul style="text-align:left; display:inline-block;">
+          <li><b>Hardware:</b> Physical parts like CPU, monitor, keyboard, and mouse.</li>
+          <li><b>Software:</b> Programs that tell the hardware what to do.</li>
+          <li><b>Peopleware:</b> The users who operate and manage the computer.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="topic">
+      <h2>3. Input and Output Devices</h2>
+      <div class="content">
+        <b>Input Devices:</b> Used to enter data into the computer, such as Keyboard, Mouse, Scanner, Microphone. <br>
+        <b>Output Devices:</b> Display results to the user, such as Monitor, Printer, and Speaker.
+      </div>
+    </div>
+
+    <div class="topic">
+      <h2>4. Types of Software</h2>
+      <div class="content">
+        Software refers to the set of programs that make the hardware work. 
+        It is mainly divided into:
+        <ul style="text-align:left; display:inline-block;">
+          <li><b>System Software:</b> Controls the computer hardware (Operating System, Utility Programs).</li>
+          <li><b>Application Software:</b> Performs specific tasks like MS Word, Photoshop, Web Browsers.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="topic">
+      <h2>5. Computer Networks</h2>
+      <div class="content">
+        A computer network is a group of interconnected computers that share data and resources.
+        <ul style="text-align:left; display:inline-block;">
+          <li><b>LAN:</b> Local Area Network – small area like a building.</li>
+          <li><b>MAN:</b> Metropolitan Area Network – covers a city.</li>
+          <li><b>WAN:</b> Wide Area Network – connects across countries or globally (like the Internet).</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>Made by Prachi 💙 | FOC Mini Project</footer>
+
+<script>
+  // When page is clicked → show topics
+  document.body.addEventListener('click', () => {
+    const msg = document.getElementById('clickMessage');
+    const list = document.getElementById('topicsList');
+    msg.style.display = 'none';
+    list.style.display = 'block';
+  }, { once: true });
+
+  // When topic is clicked → show explanation
+  document.querySelectorAll('.topic').forEach(topic => {
+    topic.addEventListener('click', (e) => {
+      e.stopPropagation(); // prevent triggering body click
+      const content = topic.querySelector('.content');
+      const open = content.style.display === 'block';
+      document.querySelectorAll('.content').forEach(c => c.style.display = 'none');
+      content.style.display = open ? 'none' : 'block';
+    });
+  });
+</script>
+
+</body>
+</html>
